@@ -1,0 +1,153 @@
+/*
+ * From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/horrible-husky-70
+ * MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+ * Scoped & adapted to BuildFlow 360 brand palette (#2563EB Electric Blue, #102A50 Deep Blue, #D6AC67 Gold)
+ */
+
+.bf-jelly-btn {
+  position: relative;
+  min-width: 150px;
+  height: 55px;
+  padding: 0 28px;
+  border-radius: 45px;
+  border: none;
+  background-color: var(--electric-blue, #2563EB);
+  color: var(--white, #FFFFFF);
+  font-weight: 600;
+  font-size: 0.96rem;
+  box-shadow:
+    0px 10px 10px rgba(147, 197, 253, 0.65) inset,
+    0px 5px 12px rgba(7, 24, 47, 0.28),
+    0px -10px 10px #1D4ED8 inset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.bf-jelly-btn::before {
+  width: 70%;
+  height: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(250, 250, 250, 0.678);
+  content: "";
+  filter: blur(1px);
+  top: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bf-jelly-btn::after {
+  width: 70%;
+  height: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(250, 250, 250, 0.137);
+  content: "";
+  filter: blur(1px);
+  bottom: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bf-jelly-btn:hover {
+  animation: bf-jello-horizontal 0.9s both;
+  background-color: #2F6DF0;
+  color: var(--white, #FFFFFF);
+}
+
+/* Deep Navy / Cyan Glass Variant (matching dark hero & header chrome) */
+.bf-jelly-btn--navy {
+  background-color: var(--deep-blue, #102A50);
+  color: var(--white, #FFFFFF);
+  box-shadow:
+    0px 10px 10px rgba(34, 211, 238, 0.32) inset,
+    0px 5px 12px rgba(7, 24, 47, 0.38),
+    0px -10px 10px #07182F inset;
+}
+
+.bf-jelly-btn--navy:hover {
+  background-color: #163666;
+  color: var(--white, #FFFFFF);
+}
+
+/* Architectural Gold Variant (combining cleanly with Hero Start a Project button) */
+#hero .bf-hero-flora-btn.bf-jelly-btn--gold {
+  min-width: 170px;
+  height: 55px;
+  padding: 0 42px;
+  border-radius: 45px;
+  border: none;
+  background: var(--gold, #D6AC67);
+  color: var(--navy, #07182F);
+  box-shadow:
+    0px 10px 10px rgba(255, 243, 214, 0.72) inset,
+    0px 5px 12px rgba(7, 24, 47, 0.34),
+    0px -10px 10px #B5873B inset;
+}
+
+#hero .bf-hero-flora-btn.bf-jelly-btn--gold:hover {
+  background: #DFB874;
+  color: var(--navy, #07182F);
+  animation: bf-jello-horizontal 0.9s both;
+}
+
+/* Navbar sizing modifier so header stays aligned at 78px */
+.site-header .bf-jelly-btn--sm {
+  min-width: 112px;
+  height: 38px;
+  padding: 0 18px;
+  font-size: 0.84rem;
+}
+
+.site-header .bf-jelly-btn--sm::before {
+  top: 5px;
+}
+
+.site-header .bf-jelly-btn--sm::after {
+  bottom: 5px;
+}
+
+@keyframes bf-jello-horizontal {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+
+  30% {
+    transform: scale3d(1.25, 0.75, 1);
+  }
+
+  40% {
+    transform: scale3d(0.75, 1.25, 1);
+  }
+
+  50% {
+    transform: scale3d(1.15, 0.85, 1);
+  }
+
+  65% {
+    transform: scale3d(0.95, 1.05, 1);
+  }
+
+  75% {
+    transform: scale3d(1.05, 0.95, 1);
+  }
+
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-jelly-btn:hover,
+  #hero .bf-hero-flora-btn.bf-jelly-btn--gold:hover {
+    animation: none;
+  }
+}

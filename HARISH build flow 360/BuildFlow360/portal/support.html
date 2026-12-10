@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Support &amp; Contact Centre — Client Portal</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="portal-support-root">
+        <div class="page-head">
+          <div>
+            <h1>Project Support &amp; Contact Centre</h1>
+            <p>Direct access to your Project Manager, official Customer Support, Management Office &amp; query history.</p>
+          </div>
+          <a href="#query-submit-panel" class="btn btn-sm btn-primary">+ Submit Project Query</a>
+        </div>
+
+        <!-- A, B, C: Contact Cards -->
+        <div class="grid-3" style="margin-bottom:24px;">
+          <!-- A. Project Manager Contact -->
+          <div class="panel" style="padding:22px;" id="ps-pm-card"></div>
+          <!-- B. Company Support Contact -->
+          <div class="panel" style="padding:22px;" id="ps-support-card"></div>
+          <!-- C. Company Management & CEO Office -->
+          <div class="panel" style="padding:22px;background:linear-gradient(145deg,#07182F,#102A50);color:#FFFFFF;" id="ps-ceo-card"></div>
+        </div>
+
+        <!-- Project Team Information -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header"><h2 class="panel-title">Your Assigned Project Team</h2></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Team Member</th><th>Role</th><th>Department</th><th>Responsibility</th><th>Official Contact</th></tr></thead>
+              <tbody id="ps-team-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-grid-equal">
+          <!-- D. Project Query Submission -->
+          <div class="panel" id="query-submit-panel">
+            <div class="panel-header"><h2 class="panel-title">Submit Project Query</h2></div>
+            <div class="panel-body">
+              <form id="ps-query-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label" for="pq-name">Customer Name</label><input id="pq-name" class="form-control" readonly /></div>
+                  <div class="form-group"><label class="form-label" for="pq-email">Customer Email</label><input id="pq-email" class="form-control" readonly /></div>
+                  <div class="form-group"><label class="form-label" for="pq-proj-name">Project Name</label><input id="pq-proj-name" class="form-control" readonly /></div>
+                  <div class="form-group"><label class="form-label" for="pq-proj-id">Project ID</label><input id="pq-proj-id" class="form-control" readonly /></div>
+                  <div class="form-group"><label class="form-label" for="pq-cat">Query Category *</label>
+                    <select id="pq-cat" class="form-control" required>
+                      <option>Project Progress</option>
+                      <option>Budget and Expenses</option>
+                      <option>Material Purchase</option>
+                      <option>Labour</option>
+                      <option>Architecture and Drawings</option>
+                      <option>Interior Design</option>
+                      <option>Construction Quality</option>
+                      <option>Project Delays</option>
+                      <option>Payment</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label class="form-label" for="pq-prio">Priority</label>
+                    <select id="pq-prio" class="form-control"><option>Medium</option><option>High</option><option>Urgent</option><option>Low</option></select>
+                  </div>
+                  <div class="form-group full"><label class="form-label" for="pq-subject">Subject *</label><input id="pq-subject" class="form-control" required placeholder="Brief summary of your question..." /></div>
+                  <div class="form-group full"><label class="form-label" for="pq-detail">Detailed Question *</label><textarea id="pq-detail" class="form-control" rows="3" required placeholder="Provide details, room/stage reference, or concern..."></textarea></div>
+                  <div class="form-group full"><label class="form-label" for="pq-file">Attachment (Optional: pdf, jpg, png, dwg)</label><input type="file" id="pq-file" class="form-control" accept=".pdf,.png,.jpg,.jpeg,.dwg,.xlsx,.docx" /></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Query &rarr;</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- F. Customer Support Message History -->
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">My Support Queries &amp; Conversation History</h2></div>
+            <div class="panel-body" id="ps-queries-list" style="max-height:640px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/portal-support.js"></script>
+</body>
+</html>

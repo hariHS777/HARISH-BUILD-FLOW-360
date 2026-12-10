@@ -1,0 +1,180 @@
+/* ==========================================================================
+   BUILDFLOW 360 — ScrollExpand Component Styles (Vanilla CSS3)
+   Adapted from React Bits <ScrollExpand />
+   ========================================================================== */
+
+.scroll-expand {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle at 50% 44%, #102A50 0%, #07182F 75%);
+}
+
+.scroll-expand--scroller {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+
+.scroll-expand--scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-expand__track {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-expand__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  --se-title-size: 4rem;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scroll-expand__frame {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(21% 29% 21% 29% round 24px);
+  will-change: clip-path;
+  background: #07182F;
+}
+
+.scroll-expand__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scroll-expand__frame-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 24, 47, 0.25) 0%, rgba(7, 24, 47, 0.42) 100%);
+  pointer-events: none;
+}
+
+.scroll-expand__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top,
+      rgba(7, 24, 47, 0.88) 0%,
+      rgba(7, 24, 47, 0.48) 45%,
+      rgba(7, 24, 47, 0.62) 100%);
+  opacity: 0;
+}
+
+.scroll-expand__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-height, 78px) + 16px) 24px 32px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+  color: var(--white, #FFFFFF);
+}
+
+.scroll-expand__overlay.is-interactive {
+  pointer-events: auto;
+}
+
+.scroll-expand__overlay .hero-cta-group {
+  justify-content: center;
+}
+
+.scroll-expand__overlay .hero-metrics {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.scroll-expand__title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: calc(var(--nav-height, 78px) / 2) 6% 0;
+  text-align: center;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: var(--se-title-size);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: #FFFFFF;
+  text-shadow: 0 4px 28px rgba(7, 24, 47, 0.72);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.scroll-expand__title-eyebrow {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold, #D6AC67);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(7, 24, 47, 0.68);
+  border: 1px solid rgba(214, 172, 103, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.scroll-expand__hint {
+  position: absolute;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: rgba(7, 24, 47, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+@media (max-width: 640px) {
+  .scroll-expand__overlay .hero-metrics {
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  .scroll-expand__overlay .glass-metric {
+    padding: 10px 12px;
+  }
+
+  .scroll-expand__overlay .hero-desc {
+    font-size: 0.96rem;
+    margin-bottom: 20px;
+  }
+}

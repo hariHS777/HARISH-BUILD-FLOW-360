@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Payments &amp; EMI Details — Client Portal | BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .pay-seg-bar { height: 14px; width: 100%; border-radius: 999px; background: #E2E8F0; overflow: hidden; display: flex; margin: 12px 0; }
+    .pay-seg { height: 100%; transition: width 0.35s ease; }
+    .pay-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; margin-top: 8px; }
+    .pay-legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-secondary); }
+    .pay-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    @media print {
+      .sidebar, .topbar, .no-print { display: none !important; }
+      .app-main { margin-left: 0 !important; }
+      .panel { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="portal-payments-root">
+        <div class="page-head">
+          <div>
+            <h1>MY PAYMENTS &amp; EMI DETAILS</h1>
+            <p id="cpay-subtitle">Verified contract ledger, installment schedule &amp; official receipts.</p>
+          </div>
+          <div class="page-head-actions no-print" style="flex-wrap:wrap;">
+            <button type="button" id="btn-cpay-view-stmt" class="btn btn-sm btn-outline">View Payment Statement</button>
+            <a href="/api/portal/payments/export?format=xlsx" class="btn btn-sm btn-outline" download>Download Excel (.xlsx)</a>
+            <a href="/api/portal/payments/export?format=pdf" class="btn btn-sm btn-outline" download>Download PDF (.pdf)</a>
+            <button type="button" id="btn-cpay-print" class="btn btn-sm btn-outline">Print Statement</button>
+            <button type="button" id="btn-cpay-submit-proof" class="btn btn-sm btn-primary">+ Submit Payment Proof</button>
+          </div>
+        </div>
+
+        <div id="cpay-reconcile-warn" class="fin-alert-box warn" style="display:none;margin-bottom:16px;"></div>
+
+        <!-- 3A. 6 Main Financial Summary Cards -->
+        <div class="fin-kpi-grid" id="cpay-main-cards"></div>
+
+        <!-- 3B. Payment Progress Visualization + Automatic Database Notifications -->
+        <div class="dash-grid-equal" style="margin-bottom:24px;">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Payment Progress Visualization</h2>
+              <span class="badge badge-info" id="cpay-progress-badge">0% Paid</span>
+            </div>
+            <div class="panel-body">
+              <div id="cpay-progress-bar-wrap"></div>
+              <div id="cpay-donut-wrap" style="margin-top:16px;"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">EMI Overview &amp; Payment Alerts</h2>
+              <span class="badge badge-gold" id="cpay-emi-status-badge">Active</span>
+            </div>
+            <div class="panel-body">
+              <div id="cpay-emi-summary-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px;"></div>
+              <div id="cpay-notifications-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. MY EMI PAYMENT PLAN -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">MY EMI PAYMENT PLAN</h2>
+              <span id="cpay-plan-caption" style="font-size:0.8rem;color:var(--text-muted);"></span>
+            </div>
+            <div class="no-print" style="display:flex;gap:8px;align-items:center;">
+              <select id="cpay-emi-filter" class="form-control" style="width:auto;" aria-label="Filter EMI status">
+                <option value="ALL">All Installments</option>
+                <option value="Paid">Paid</option>
+                <option value="Partially Paid">Partially Paid</option>
+                <option value="Payment Under Verification">Payment Under Verification</option>
+                <option value="Overdue">Overdue</option>
+                <option value="Pending">Pending</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Waived">Waived</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>EMI Number</th>
+                  <th>Installment Amount</th>
+                  <th>Paid / Remaining</th>
+                  <th>Due Date</th>
+                  <th>Payment Date</th>
+                  <th>Payment Status</th>
+                  <th>Payment Reference</th>
+                  <th>Receipt Download</th>
+                </tr>
+              </thead>
+              <tbody id="cpay-emi-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. DETAILED PAYMENT HISTORY -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Verified &amp; Submitted Payment History</h2>
+            <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="search" id="cpay-hist-search" class="form-control" style="width:200px;" placeholder="Search Txn ID or ref..." />
+              <select id="cpay-hist-status" class="form-control" style="width:auto;" aria-label="Filter payment history status">
+                <option value="ALL">All Statuses</option>
+                <option value="Verified">Verified</option>
+                <option value="Payment Under Verification">Payment Under Verification</option>
+                <option value="Pending">Pending</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Project Name</th>
+                  <th>Payment Date</th>
+                  <th>Payment Amount</th>
+                  <th>Method &amp; Type</th>
+                  <th>Transaction Reference</th>
+                  <th>EMI #</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="cpay-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/portal-payments.js"></script>
+</body>
+</html>

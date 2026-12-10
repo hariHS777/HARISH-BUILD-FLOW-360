@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Projects</h1>
+            <p>Track architecture, interior &amp; construction execution in real time.</p>
+          </div>
+          <div class="page-head-actions">
+            <select id="project-cat-filter" class="form-control" style="width:auto;">
+              <option value="All">All Categories</option>
+              <option value="Residential">Residential</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Interior Design">Interior Design</option>
+            </select>
+            <button type="button" id="create-project-btn" class="btn btn-sm btn-primary">+ Create Project</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="dash-projects-grid"></div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/projects.js"></script>
+</body>
+</html>

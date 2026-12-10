@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business OS Login — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-showcase">
+      <img class="auth-showcase-bg" src="../assets/images/project-corporate.jpg" alt="BuildFlow 360 Enterprise Business OS" />
+      <div class="auth-showcase-inner">
+        <a href="../index.html#hero" class="brand-logo"><img src="../assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360</div></a>
+      </div>
+      <div class="auth-showcase-inner">
+        <span class="eyebrow">Enterprise Access Control</span>
+        <h1 class="hero-title" style="font-size:2.6rem;margin-top:12px;">Private Business Environment &ndash; Authorized Personnel Only.</h1>
+        <p style="color:rgba(255,255,255,0.82);max-width:460px;">
+          Company-isolated RBAC, Argon2id credential verification, MFA enforcement for privileged accounts, and tamper-resistant security auditing.
+        </p>
+      </div>
+      <div class="auth-showcase-inner" style="font-size:0.84rem;color:rgba(255,255,255,0.68);">
+        &copy; 2026 BuildFlow 360 &bull; No public registration permitted.
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <a href="../index.html#hero" class="btn btn-sm btn-outline">&larr; Back to Website</a>
+          <span class="badge badge-gold">Authorized Personnel Only</span>
+        </div>
+
+        <h2 style="font-size:1.45rem;font-weight:700;margin-bottom:4px;">Business OS Sign In</h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:18px;">Verify Company ID, Employee ID, official credentials, and MFA.</p>
+
+        <form id="business-login-form" novalidate>
+          <div id="biz-step-credentials">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="biz-company-id">Company ID *</label>
+                <input type="text" id="biz-company-id" class="form-control" placeholder="BF-IND-001" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="biz-employee-id">Employee ID *</label>
+                <input type="text" id="biz-employee-id" class="form-control" placeholder="EMP-001" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="biz-identifier">Official Email or Username *</label>
+              <input type="text" id="biz-identifier" class="form-control" placeholder="founder@buildflow360.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="biz-password">Password *</label>
+              <input type="password" id="biz-password" class="form-control" placeholder="Enter your password" required />
+            </div>
+          </div>
+
+          <div id="biz-step-mfa" style="display:none;padding:16px;border-radius:12px;background:var(--info-bg);border:1px solid rgba(37,99,235,0.25);margin-bottom:16px;">
+            <strong style="display:block;font-size:0.9rem;color:var(--navy);margin-bottom:6px;">Multi-Factor Authentication Required</strong>
+            <p id="biz-mfa-msg" style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:10px;"></p>
+            <input type="text" id="biz-mfa-code" class="form-control" placeholder="6-digit MFA code" maxlength="6" />
+          </div>
+
+          <div id="auth-error-msg" style="display:none;padding:10px 12px;border-radius:8px;background:var(--danger-bg);color:#B91C1C;font-size:0.83rem;margin-bottom:14px;"></div>
+          <button type="submit" id="biz-submit-btn" class="btn btn-primary" style="width:100%;">Authenticate to Business OS &rarr;</button>
+        </form>
+
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.82rem;">
+          <button type="button" id="forgot-pw-btn" style="color:var(--electric-blue);font-weight:600;">Reset Password</button>
+          <a href="client-login.html" style="color:var(--text-secondary);font-weight:600;">Client Portal Login &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

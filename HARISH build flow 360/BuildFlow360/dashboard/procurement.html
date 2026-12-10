@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procurement — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Procurement &amp; Purchase Orders</h1>
+            <p>Issue supplier purchase orders and monitor material delivery timelines.</p>
+          </div>
+          <button type="button" id="add-po-btn" class="btn btn-sm btn-primary">+ Issue Purchase Order</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>PO Number</th><th>Project</th><th>Supplier</th><th>Items</th><th>Total</th><th>ETA</th><th>Status</th></tr>
+              </thead>
+              <tbody id="procurement-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/modules.js"></script>
+</body>
+</html>

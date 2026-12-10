@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Start a Project — BuildFlow 360</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#hero" class="brand-logo"><img src="assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360<span class="brand-tag">Design. Build. Grow.</span></div></a>
+      <ul class="nav-links" id="public-nav-links">
+        <li class="nav-item"><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">Studio</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item"><a href="projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="journal.html" class="nav-link">Journal</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="auth/login.html" class="btn btn-sm btn-outline-light">Sign In</a>
+        <a href="#start-project" class="btn btn-sm btn-primary">Start a Project &rarr;</a>
+        <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Start a Project</span>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem,4.5vw,3.8rem);margin-top:12px;">Tell us about the space you want to create.</h1>
+        <p class="hero-desc" style="margin-bottom:0;">Your inquiry routes directly into our CRM &amp; Leads pipeline for same-day review by a Principal Architect.</p>
+      </div>
+    </section>
+
+    <section class="section" id="start-project">
+      <div class="container about-grid" style="align-items:start;" data-fade-content data-effect="focus" data-duration="1.1" data-stagger="0.14">
+        <div>
+          <span class="eyebrow">Studios &amp; Direct Line</span>
+          <h2 class="section-title" style="font-size:2.2rem;">Visit or schedule a discovery session.</h2>
+          <p class="section-subtitle">Available across Bengaluru, Mumbai, Pune, and remote SaaS onboarding worldwide.</p>
+          <div style="display:grid;gap:16px;margin-top:28px;">
+            <div class="pillar-card"><h4>Bengaluru Flagship Studio</h4><p>100 Feet Road, Indiranagar &bull; +91 80 4120 3600</p></div>
+            <div class="pillar-card"><h4>Mumbai Commercial Desk</h4><p>Bandra Kurla Complex (BKC) &bull; +91 22 6180 3600</p></div>
+            <div class="pillar-card"><h4>New Commissions Email</h4><p>concierge@buildflow360.com</p></div>
+          </div>
+        </div>
+
+        <form class="form-card" id="start-project-form" novalidate>
+          <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:6px;">Project Intake Brief</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:22px;">Fields marked * are required.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lead-name">Full Name *</label>
+              <input type="text" id="lead-name" class="form-control" placeholder="e.g. Rohan Mehta" required />
+              <span class="form-error" data-err="lead-name"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-email">Email Address *</label>
+              <input type="email" id="lead-email" class="form-control" placeholder="rohan@company.com" required />
+              <span class="form-error" data-err="lead-email"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-phone">Phone Number *</label>
+              <input type="tel" id="lead-phone" class="form-control" placeholder="+91 98201 00000" required />
+              <span class="form-error" data-err="lead-phone"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-company">Company / Organization</label>
+              <input type="text" id="lead-company" class="form-control" placeholder="Optional" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-type">Service Scope *</label>
+              <select id="lead-type" class="form-control" required>
+                <option value="">Select scope...</option>
+                <option value="Residential Villa">Residential Villa</option>
+                <option value="Commercial HQ">Commercial HQ</option>
+                <option value="Interior Design">Interior Design</option>
+                <option value="Turnkey Construction">Turnkey Construction</option>
+              </select>
+              <span class="form-error" data-err="lead-type"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-budget">Estimated Budget (INR) *</label>
+              <input type="number" id="lead-budget" class="form-control" placeholder="e.g. 25000000" min="500000" required />
+              <span class="form-error" data-err="lead-budget"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="lead-notes">Site Location &amp; Vision</label>
+              <textarea id="lead-notes" class="form-control" rows="4" placeholder="Plot size, city, desired timeline, or architectural inspiration..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Project Brief &rarr;</button>
+          <div id="lead-form-success" style="display:none;margin-top:16px;padding:14px;border-radius:10px;background:var(--success-bg);color:#065F46;font-size:0.9rem;font-weight:600;"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 BuildFlow 360. Design. Build. Manage. Grow.</span>
+      <a href="dashboard/crm.html" style="color:var(--gold);">View Leads in CRM &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fade-content.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('start-project-form');
+      const successBox = document.getElementById('lead-form-success');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let valid = true;
+        form.querySelectorAll('.form-error').forEach((el) => (el.textContent = ''));
+        form.querySelectorAll('.form-control').forEach((el) => el.classList.remove('is-invalid'));
+
+        const name = document.getElementById('lead-name');
+        const email = document.getElementById('lead-email');
+        const phone = document.getElementById('lead-phone');
+        const type = document.getElementById('lead-type');
+        const budget = document.getElementById('lead-budget');
+
+        function fail(input, msg) {
+          valid = false;
+          input.classList.add('is-invalid');
+          const err = form.querySelector(`[data-err="${input.id}"]`);
+          if (err) err.textContent = msg;
+        }
+
+        if (!name.value.trim()) fail(name, 'Please enter your full name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) fail(email, 'Enter a valid email address.');
+        if (phone.value.trim().length < 8) fail(phone, 'Enter a valid phone number.');
+        if (!type.value) fail(type, 'Select a service scope.');
+        if (!budget.value || Number(budget.value) < 500000) fail(budget, 'Enter an estimated budget (min ₹5,00,000).');
+
+        if (!valid) return;
+
+        await window.bfData.create('leads', {
+          name: name.value.trim(),
+          email: email.value.trim(),
+          phone: phone.value.trim(),
+          company: document.getElementById('lead-company').value.trim() || 'Private Client',
+          project_type: type.value,
+          budget_estimate: Number(budget.value),
+          source: 'Website',
+          stage: 'New',
+          assigned_to: 'Aarav Nair',
+          notes: document.getElementById('lead-notes').value.trim(),
+          created_at: new Date().toISOString().slice(0, 10)
+        });
+
+        window.bfUI.showToast('Project brief submitted successfully!', 'success');
+        successBox.style.display = 'block';
+        successBox.textContent = `Thank you, ${name.value.trim()}! Your ${type.value} brief has been logged into BuildFlow 360 CRM.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

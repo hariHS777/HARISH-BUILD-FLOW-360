@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages &amp; Notifications — Client Portal</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Messages &amp; Project Updates</h1>
+            <p>Direct communication channel with your Principal Architect &amp; Site Lead.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="message-thread" id="portal-messages-thread"></div>
+          <form id="portal-msg-form" style="padding:16px;border-top:1px solid var(--border);display:flex;gap:10px;">
+            <input type="text" id="portal-msg-input" class="form-control" placeholder="Write a message to your design team..." required />
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

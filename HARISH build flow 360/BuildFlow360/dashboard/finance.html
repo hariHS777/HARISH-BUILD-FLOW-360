@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construction Finance &amp; Cost Control — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="finance-erp-root">
+        <div class="page-head">
+          <div>
+            <h1>Finance &amp; Cost Control ERP</h1>
+            <p>Centralized project budgets, client receipts, material inventory, expenses, forecasting &amp; milestone billing.</p>
+          </div>
+          <div class="page-head-actions">
+            <select id="fin-project-filter" class="form-control" style="width:auto;" aria-label="Filter by project"></select>
+            <select id="fin-role-selector" class="form-control" style="width:auto;" aria-label="Active financial role">
+              <option value="Admin">Role: Admin</option>
+              <option value="Project Manager">Role: Project Manager</option>
+              <option value="Accountant">Role: Accountant</option>
+              <option value="Client">Role: Client (Restricted)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="fin-role-note" style="padding:10px 14px;border-radius:8px;background:var(--white);border:1px solid var(--border);font-size:0.83rem;color:var(--text-secondary);margin-bottom:14px;"></div>
+
+        <!-- Finance & Accounts Sub-Navigation -->
+        <nav class="fin-subnav" aria-label="Finance modules">
+          <button type="button" class="fin-tab-btn active" data-tab="fin-tab-overview">Financial Overview</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-payments">Client Payments</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-client-emi">Client Payments &amp; EMI</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-ceo">CEO Financial Overview</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-materials">Material Management</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-expenses">Project Expenses</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-forecast">Tactical Planning &amp; Forecast</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-milestones">Milestone Finance</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-reports">Financial Reports</button>
+          <button type="button" class="fin-tab-btn" data-tab="fin-tab-security">Audit Log &amp; Roles</button>
+        </nav>
+
+        <!-- 1. FINANCIAL OVERVIEW DASHBOARD -->
+        <section class="fin-panel active" id="fin-tab-overview">
+          <div class="fin-alert-stack" id="fin-overview-alerts"></div>
+          <div class="fin-kpi-grid" id="fin-overview-kpis"></div>
+
+          <div class="dash-grid-equal">
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Income vs Expenses &amp; Forecast (₹ Lakhs)</h2></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="fin-chart-income-expense"></canvas></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Monthly Financial Trends (₹ Lakhs)</h2></div>
+              <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="fin-chart-monthly-trend"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Budget vs Actual Cost</h2></div>
+              <div class="panel-body" id="fin-chart-budget-actual"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Material Cost Distribution</h2></div>
+              <div class="panel-body" id="fin-chart-material-dist"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Project Payment Progress</h2></div>
+              <div class="panel-body" id="fin-chart-payment-progress"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CLIENT PAYMENT MANAGEMENT -->
+        <section class="fin-panel" id="fin-tab-payments">
+          <div class="fin-kpi-grid" id="fin-payments-summary"></div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Client Payment Schedule &amp; Receipts</h2>
+              <div class="fin-filter-bar" style="margin-bottom:0;">
+                <select id="fin-pay-status-filter" class="form-control" style="width:auto;">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Confirmed">Confirmed Only</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Overdue">Overdue</option>
+                </select>
+                <button type="button" id="btn-client-statement" class="btn btn-sm btn-outline">Payment Statement</button>
+                <button type="button" id="btn-add-client-payment" class="btn btn-sm btn-primary">+ Record Payment</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Client &amp; Project</th><th>Stage &amp; Milestone</th><th>Amount</th><th>Dates</th><th>Method &amp; Ref</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="fin-payments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MATERIAL PURCHASE & INVENTORY MANAGEMENT -->
+        <section class="fin-panel" id="fin-tab-materials">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Construction Material Purchases &amp; Site Stock</h2>
+              <div class="fin-filter-bar" style="margin-bottom:0;">
+                <select id="fin-mat-cat-filter" class="form-control" style="width:auto;"></select>
+                <button type="button" id="btn-add-material-purchase" class="btn btn-sm btn-primary">+ Record Purchase</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Material &amp; Supplier</th><th>Purchased / Used</th><th>Available / Shortfall</th><th>Unit &amp; Total Cost</th><th>Est. Future Cost</th><th>Action</th></tr>
+                </thead>
+                <tbody id="fin-materials-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PROJECT EXPENSE MANAGEMENT -->
+        <section class="fin-panel" id="fin-tab-expenses">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Project Expense Ledger (10 Categories)</h2>
+              <button type="button" id="btn-add-project-expense" class="btn btn-sm btn-primary">+ Record Expense</button>
+            </div>
+            <div class="panel-body" style="padding-bottom:0;">
+              <div class="fin-filter-bar">
+                <select id="fin-exp-cat-filter" class="form-control" style="width:auto;"></select>
+                <select id="fin-exp-status-filter" class="form-control" style="width:auto;">
+                  <option value="ALL">All Approval States</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+                <input type="date" id="fin-exp-from" class="form-control" style="width:auto;" aria-label="From date" />
+                <input type="date" id="fin-exp-to" class="form-control" style="width:auto;" aria-label="To date" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Code &amp; Date</th><th>Category &amp; Description</th><th>Paid To &amp; Ref</th><th>Amount</th><th>Status &amp; Recorded By</th><th>Action</th></tr>
+                </thead>
+                <tbody id="fin-expenses-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FINANCIAL TACTICAL PLANNING & FORECASTING -->
+        <section class="fin-panel" id="fin-tab-forecast">
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header">
+              <h2 class="panel-title">Tactical Cost Control &amp; Escalation Simulator</h2>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <label for="fin-escalation-slider" style="font-size:0.84rem;font-weight:600;">Material / Labour Escalation: <strong id="fin-escalation-val">0%</strong></label>
+                <input type="range" id="fin-escalation-slider" min="0" max="25" value="0" />
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="fin-kpi-grid" id="fin-forecast-grid" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PROJECT MILESTONE FINANCE -->
+        <section class="fin-panel" id="fin-tab-milestones">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Construction Milestone Costing &amp; Client Billing</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Milestone</th><th>Planned Cost</th><th>Actual Cost</th><th>Completion</th><th>Client Due / Received</th><th>Remaining Cost</th><th>Billing</th></tr>
+                </thead>
+                <tbody id="fin-milestones-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. FINANCIAL REPORTS -->
+        <section class="fin-panel" id="fin-tab-reports">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Financial Statements &amp; Exports</h2>
+              <div class="fin-filter-bar" style="margin-bottom:0;">
+                <select id="fin-report-type" class="form-control" style="width:auto;">
+                  <option>Complete Project Financial Statement</option>
+                  <option>Client Payment Report</option>
+                  <option>Material Purchase Report</option>
+                  <option>Material Inventory Report</option>
+                  <option>Expense Report</option>
+                  <option>Monthly Financial Report</option>
+                  <option>Budget vs Actual Report</option>
+                  <option>Profit and Loss Report</option>
+                  <option>Pending Payment Report</option>
+                  <option>Future Fund Requirement Report</option>
+                </select>
+                <button type="button" id="btn-export-fin-excel" class="btn btn-sm btn-outline">Export Excel (.csv)</button>
+                <button type="button" id="btn-print-fin-pdf" class="btn btn-sm btn-primary">Print / Save PDF</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead id="fin-report-thead"></thead>
+                <tbody id="fin-report-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ROLE SECURITY & AUDIT LOG -->
+        <section class="fin-panel" id="fin-tab-security">
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header"><h2 class="panel-title">Role-Based Financial Access Matrix (Supabase RLS)</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Role</th><th>Overview &amp; Reports</th><th>Client Receipts</th><th>Record Expenses</th><th>Approve Expenses</th><th>Scope</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Admin</strong></td><td>Full</td><td>Full + Confirm</td><td>Yes</td><td>Yes</td><td>All Projects &amp; Audit Trail</td></tr>
+                  <tr><td><strong>Project Manager</strong></td><td>Project Scope</td><td>Read-Only</td><td>Yes</td><td>No</td><td>Assigned Projects &amp; Materials</td></tr>
+                  <tr><td><strong>Accountant</strong></td><td>Full</td><td>Full + Confirm</td><td>Yes</td><td>Yes</td><td>Payments, Invoices, Tax &amp; Reports</td></tr>
+                  <tr><td><strong>Client</strong></td><td>Summary Only</td><td>Own Receipts</td><td>No</td><td>No</td><td>Authorized Project Only (RLS)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Immutable Financial Audit Trail</h2><span class="badge badge-info">Append-Only History</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Timestamp</th><th>Actor &amp; Role</th><th>Entity</th><th>Action</th><th>Details</th></tr></thead>
+                <tbody id="fin-audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. CLIENT PAYMENTS & EMI MANAGEMENT (Section 6 & 7) -->
+        <section class="fin-panel" id="fin-tab-client-emi">
+          <div class="fin-kpi-grid" id="bemi-summary-kpis"></div>
+
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">CLIENT PAYMENTS &amp; EMI MANAGEMENT DIRECTORY</h2>
+                <span style="font-size:0.8rem;color:var(--text-muted);">Live contract receivables, verified payments, EMI completion &amp; overdue collections.</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-bemi-record-pay" class="btn btn-sm btn-primary">+ Record Client Payment</button>
+              </div>
+            </div>
+            <div class="panel-body" style="padding-bottom:0;">
+              <div class="fin-filter-bar">
+                <input type="search" id="bemi-search" class="form-control" style="width:210px;" placeholder="Search client, ID or project..." />
+                <select id="bemi-filter-project" class="form-control" style="width:auto;" aria-label="Filter by project"></select>
+                <select id="bemi-filter-client" class="form-control" style="width:auto;" aria-label="Filter by client"></select>
+                <select id="bemi-filter-status" class="form-control" style="width:auto;" aria-label="Filter by payment status">
+                  <option value="ALL">All Payment Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Overdue">Overdue</option>
+                  <option value="Verification Pending">Verification Pending</option>
+                </select>
+                <select id="bemi-filter-emi" class="form-control" style="width:auto;" aria-label="Filter by EMI status">
+                  <option value="ALL">All EMI Plans</option>
+                  <option value="Active">EMI Active</option>
+                  <option value="Completed">EMI Completed</option>
+                  <option value="Overdue Attention">EMI Overdue</option>
+                </select>
+                <input type="date" id="bemi-date-from" class="form-control" style="width:auto;" aria-label="Due date from" />
+                <input type="date" id="bemi-date-to" class="form-control" style="width:auto;" aria-label="Due date to" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Client &amp; ID</th>
+                    <th>Project &amp; ID</th>
+                    <th>Contract Amount</th>
+                    <th>Total Paid</th>
+                    <th>Outstanding</th>
+                    <th>EMI Plan</th>
+                    <th>Paid / Remaining</th>
+                    <th>Next Due Date</th>
+                    <th>Payment Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bemi-directory-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-grid-equal" style="margin-bottom:20px;">
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Upcoming &amp; Overdue EMI Collections</h2></div>
+              <div class="panel-body" id="bemi-upcoming-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Recent Client Payment Transactions</h2></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Txn ID</th><th>Project &amp; Client</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="bemi-recent-txns-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Client Payment Profile Container (populated on View Details) -->
+          <div id="bemi-client-detail-panel" class="panel" style="display:none;margin-bottom:20px;"></div>
+        </section>
+
+        <!-- 10. COMPANY OWNER / CEO FINANCIAL OVERVIEW (Section 8) -->
+        <section class="fin-panel" id="fin-tab-ceo">
+          <div id="ceo-access-denied" class="fin-alert-box warn" style="display:none;margin-bottom:18px;"></div>
+          <div id="ceo-authorized-content" style="display:none;">
+            <div class="panel" style="margin-bottom:18px;">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">COMPANY OWNER / CEO CONSOLIDATED FINANCIAL OVERVIEW</h2>
+                  <span id="ceo-company-caption" style="font-size:0.8rem;color:var(--text-muted);"></span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <a href="/api/business/ceo-financial-overview/export?format=xlsx" id="btn-ceo-xlsx" class="btn btn-sm btn-outline" download>Download Excel (.xlsx)</a>
+                  <a href="/api/business/ceo-financial-overview/export?format=pdf" id="btn-ceo-pdf" class="btn btn-sm btn-outline" download>Download PDF (.pdf)</a>
+                  <button type="button" id="btn-ceo-print" class="btn btn-sm btn-primary">Print Report</button>
+                </div>
+              </div>
+              <div class="panel-body" style="padding-bottom:14px;">
+                <div class="fin-filter-bar" style="margin-bottom:0;">
+                  <select id="ceo-filter-fy" class="form-control" style="width:auto;" aria-label="Filter financial year">
+                    <option value="ALL">All Financial Years</option>
+                    <option value="FY 2025-26">FY 2025-26</option>
+                    <option value="FY 2026-27">FY 2026-27</option>
+                    <option value="FY 2027-28">FY 2027-28</option>
+                  </select>
+                  <input type="month" id="ceo-filter-month" class="form-control" style="width:auto;" aria-label="Filter by month" />
+                  <select id="ceo-filter-project" class="form-control" style="width:auto;" aria-label="Filter project"></select>
+                  <select id="ceo-filter-client" class="form-control" style="width:auto;" aria-label="Filter client"></select>
+                  <select id="ceo-filter-paystatus" class="form-control" style="width:auto;" aria-label="Filter payment status">
+                    <option value="ALL">All Payment Statuses</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Overdue">Overdue</option>
+                    <option value="Verification Pending">Verification Pending</option>
+                  </select>
+                  <select id="ceo-filter-emistatus" class="form-control" style="width:auto;" aria-label="Filter EMI status">
+                    <option value="ALL">All EMI Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Overdue Attention">Overdue Attention</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="ceo-reconcile-alerts" class="fin-alert-stack"></div>
+            <div class="fin-kpi-grid" id="ceo-kpis"></div>
+
+            <div class="dash-grid-equal" style="margin-bottom:20px;">
+              <div class="panel">
+                <div class="panel-header"><h2 class="panel-title">Monthly Verified Collection Trends (₹ Lakhs)</h2></div>
+                <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="ceo-monthly-chart"></canvas></div></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2 class="panel-title">Upcoming &amp; Overdue Org Collections</h2></div>
+                <div class="panel-body" id="ceo-upcoming-box"></div>
+              </div>
+            </div>
+
+            <div class="dash-grid-equal">
+              <div class="panel">
+                <div class="panel-header"><h2 class="panel-title">Project-Wise Payment Reports</h2></div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Project</th><th>Client</th><th>Contract</th><th>Verified Paid</th><th>Outstanding</th><th>EMI</th></tr></thead>
+                    <tbody id="ceo-project-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2 class="panel-title">Client-Wise Payment Reports</h2></div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Client &amp; ID</th><th>Project</th><th>Verified Paid</th><th>Outstanding</th><th>Next Due</th><th>EMI %</th></tr></thead>
+                    <tbody id="ceo-client-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/finance-erp.js"></script>
+  <script src="../js/finance-payments-emi.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Project Budget &amp; Expense Tracker — Client Portal</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="portal-budget-root">
+        <div class="page-head">
+          <div>
+            <h1>My Project Budget &amp; Expense Tracker</h1>
+            <p id="pb-subtitle">Approved project budget, category-wise expenditures, bills &amp; remaining funds.</p>
+          </div>
+          <div class="page-head-actions">
+            <select id="pb-date-filter" class="form-control" style="width:auto;" aria-label="Date range filter">
+              <option value="all">Project Duration</option>
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="custom">Custom Date Range</option>
+            </select>
+            <input type="date" id="pb-from-date" class="form-control" style="width:auto;display:none;" aria-label="From date" />
+            <input type="date" id="pb-to-date" class="form-control" style="width:auto;display:none;" aria-label="To date" />
+            <button type="button" id="pb-download-stmt" class="btn btn-sm btn-primary">Download Financial Statement</button>
+          </div>
+        </div>
+
+        <div id="pb-sample-notice" class="fin-alert-box info" style="margin-bottom:18px;display:none;">
+          <strong>Sample Demonstration Values:</strong> Representative sample project figures are displayed below until live project accounting entries are connected. Only approved &amp; client-shared expense records are shown.
+        </div>
+
+        <!-- A. Project Budget Overview (10 Cards) -->
+        <div class="fin-kpi-grid" id="pb-overview-kpis"></div>
+
+        <!-- F. Graphical Cost Breakdown -->
+        <div class="dash-grid-equal">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Expense Category Breakdown (Pie Chart)</h2></div>
+            <div class="panel-body" id="pb-pie-chart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Category Spend Comparison (₹ Lakhs)</h2></div>
+            <div class="panel-body"><div class="chart-canvas-wrap"><canvas id="pb-bar-chart"></canvas></div></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-equal">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Budget Utilization Progress</h2></div>
+            <div class="panel-body" id="pb-progress-bars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Approved Expense Timeline</h2></div>
+            <div class="panel-body"><div class="timeline-list" id="pb-expense-timeline"></div></div>
+          </div>
+        </div>
+
+        <!-- Sub-navigation Tabs for Detailed Breakdowns -->
+        <nav class="fin-subnav" aria-label="Budget breakdown sections">
+          <button type="button" class="fin-tab-btn active" data-tab="pb-tab-materials">Material Purchases</button>
+          <button type="button" class="fin-tab-btn" data-tab="pb-tab-tools">Tools &amp; Equipment</button>
+          <button type="button" class="fin-tab-btn" data-tab="pb-tab-labour">Labour Cost Summary</button>
+          <button type="button" class="fin-tab-btn" data-tab="pb-tab-other">Other Project Expenses</button>
+          <button type="button" class="fin-tab-btn" data-tab="pb-tab-docs">Financial Documents</button>
+        </nav>
+
+        <!-- B. Material Purchase Details -->
+        <section class="fin-panel active" id="pb-tab-materials">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Approved Material Purchase Details</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Expense ID &amp; Material</th><th>Category</th><th>Qty &amp; Unit</th><th>Unit Price</th><th>Total Amount</th><th>Supplier &amp; Stage</th><th>Date &amp; Status</th><th>Invoice</th></tr></thead>
+                <tbody id="pb-materials-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Tools & Equipment Expenses -->
+        <section class="fin-panel" id="pb-tab-tools">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Tools &amp; Equipment Expenses (Purchased vs Rented)</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Tool / Equipment</th><th>Qty</th><th>Type</th><th>Purchase Cost</th><th>Rental Cost</th><th>Usage Period</th><th>Supplier &amp; Stage</th><th>Payment Status</th></tr></thead>
+                <tbody id="pb-tools-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- D. Labour Cost Management -->
+        <section class="fin-panel" id="pb-tab-labour">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Approved Labour Cost Summary</h2>
+              <span class="badge badge-neutral">Aggregated Project Summaries Only (Privacy Protected)</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Labour Category</th><th>Workers</th><th>Work Description</th><th>Period</th><th>Rate</th><th>Total Labour Cost</th><th>Stage &amp; Status</th></tr></thead>
+                <tbody id="pb-labour-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- E. Other Project Expenses -->
+        <section class="fin-panel" id="pb-tab-other">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Other Approved Project Expenses</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Expense ID</th><th>Category</th><th>Description</th><th>Date</th><th>Amount</th><th>Status</th><th>Document</th></tr></thead>
+                <tbody id="pb-other-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- G. Financial Documents -->
+        <section class="fin-panel" id="pb-tab-docs">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Authorised Financial Documents</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Document Title</th><th>Type</th><th>Reference</th><th>Date</th><th>Amount</th><th>Download</th></tr></thead>
+                <tbody id="pb-docs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/portal-budget.js"></script>
+</body>
+</html>

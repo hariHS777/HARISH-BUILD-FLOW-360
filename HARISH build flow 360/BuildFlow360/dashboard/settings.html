@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="settings-root">
+        <div class="page-head">
+          <div>
+            <h1>Workspace &amp; Business OS Settings</h1>
+            <p>Manage studio profile, BOQ &amp; currency rules, Client Portal permissions, alerts, and Supabase connection.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" id="export-workspace-json-btn" class="btn btn-sm btn-outline">Export Backup (.json)</button>
+            <button type="button" id="reset-settings-btn" class="btn btn-sm btn-outline">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <!-- Settings Navigation -->
+          <nav class="settings-nav" aria-label="Settings categories">
+            <button type="button" class="settings-tab-btn active" data-tab="tab-company">Company Profile</button>
+            <button type="button" class="settings-tab-btn" data-tab="tab-boq">BOQ &amp; Currency</button>
+            <button type="button" class="settings-tab-btn" data-tab="tab-portal">Client Portal Rules</button>
+            <button type="button" class="settings-tab-btn" data-tab="tab-team">Team &amp; RLS Roles</button>
+            <button type="button" class="settings-tab-btn" data-tab="tab-notifications">Notifications</button>
+            <button type="button" class="settings-tab-btn" data-tab="tab-supabase">Supabase &amp; Data</button>
+          </nav>
+
+          <!-- Settings Panels -->
+          <div>
+            <!-- 1. Company Profile -->
+            <section class="panel settings-panel active" id="tab-company">
+              <div class="panel-header">
+                <h2 class="panel-title">Company &amp; Studio Identity</h2>
+                <span class="badge badge-info">Organization Workspace</span>
+              </div>
+              <div class="panel-body">
+                <form id="settings-company-form">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="set-company-name">Studio / Company Name *</label>
+                      <input type="text" id="set-company-name" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-tagline">Brand Tagline</label>
+                      <input type="text" id="set-tagline" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-signatory">Principal Signatory (Topbar Profile) *</label>
+                      <input type="text" id="set-signatory" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-email">Primary Studio Email *</label>
+                      <input type="email" id="set-email" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-city">Headquarters City</label>
+                      <input type="text" id="set-city" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-gstin">GSTIN / Registration No.</label>
+                      <input type="text" id="set-gstin" class="form-control" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Company Profile</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- 2. BOQ & Currency -->
+            <section class="panel settings-panel" id="tab-boq">
+              <div class="panel-header">
+                <h2 class="panel-title">BOQ, Tax &amp; Currency Preferences</h2>
+                <span class="badge badge-gold">Commercial Defaults</span>
+              </div>
+              <div class="panel-body">
+                <form id="settings-boq-form">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="set-currency">Currency Display Format</label>
+                      <select id="set-currency" class="form-control">
+                        <option value="inr_compact">INR Compact (₹ Cr / ₹ L)</option>
+                        <option value="inr_exact">INR Exact (₹5,40,00,000)</option>
+                        <option value="usd">USD Equivalent ($)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-gst-rate">Default GST / Tax Rate (%)</label>
+                      <input type="number" id="set-gst-rate" class="form-control" min="0" max="40" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-contingency">BOQ Contingency Buffer (%)</label>
+                      <input type="number" id="set-contingency" class="form-control" min="0" max="25" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-dwg-prefix">Starting Drawing Revision Code</label>
+                      <input type="text" id="set-dwg-prefix" class="form-control" />
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label" for="set-stock-buffer">Inventory Low-Stock Safety Buffer (%)</label>
+                      <input type="number" id="set-stock-buffer" class="form-control" min="0" max="100" />
+                    </div>
+                  </div>
+                  <div id="boq-currency-preview" style="padding:14px 16px;border-radius:10px;background:var(--light-bg);border:1px solid var(--border);font-size:0.88rem;margin-bottom:18px;"></div>
+                  <button type="submit" class="btn btn-primary">Apply Commercial Defaults</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- 3. Client Portal Rules -->
+            <section class="panel settings-panel" id="tab-portal">
+              <div class="panel-header">
+                <h2 class="panel-title">Client Portal &amp; Approval Workflow</h2>
+                <span class="badge badge-info">Client Experience</span>
+              </div>
+              <div class="panel-body">
+                <form id="settings-portal-form">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Auto-notify clients on new drawing revisions</strong>
+                      <span>Send a portal alert whenever Architecture Studio issues R1&ndash;R5 sheets.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-auto-notify-dwg" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Require client approval before releasing POs</strong>
+                      <span>Block material purchase orders until the matching Design Approval is signed off.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-req-po-approval" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Display itemized BOQ rates in Client Portal</strong>
+                      <span>Allow authorized clients to view line-by-line quantity and unit rate breakdowns.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-show-boq" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Allow material swatch revision comments</strong>
+                      <span>Let clients submit inline notes when requesting changes on stone, timber, or lighting.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-allow-notes" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="form-group" style="margin-top:18px;max-width:260px;">
+                    <label class="form-label" for="set-sla-hours">Approval Reminder SLA</label>
+                    <select id="set-sla-hours" class="form-control">
+                      <option value="24">24 Hours</option>
+                      <option value="48">48 Hours</option>
+                      <option value="72">72 Hours</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save Portal Workflow</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- 4. Team & RLS Roles -->
+            <section class="panel settings-panel" id="tab-team">
+              <div class="panel-header">
+                <h2 class="panel-title">Team Members &amp; PostgreSQL RLS Roles</h2>
+                <span class="badge badge-success">Role-Isolated</span>
+              </div>
+              <div class="panel-body">
+                <form id="settings-invite-form" style="margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+                  <div class="form-grid">
+                    <div class="form-group"><label class="form-label" for="inv-name">Full Name *</label><input type="text" id="inv-name" class="form-control" placeholder="e.g. Anjali Rao" required /></div>
+                    <div class="form-group"><label class="form-label" for="inv-email">Work Email *</label><input type="email" id="inv-email" class="form-control" placeholder="anjali@buildflow360.com" required /></div>
+                    <div class="form-group"><label class="form-label" for="inv-role">Role Title</label>
+                      <select id="inv-role" class="form-control">
+                        <option>Architect</option>
+                        <option>Project Manager</option>
+                        <option>Site Engineer</option>
+                        <option>Finance Controller</option>
+                      </select>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="inv-dept">Department</label>
+                      <select id="inv-dept" class="form-control">
+                        <option>Architecture Studio</option>
+                        <option>Interior Design Studio</option>
+                        <option>Construction &amp; Site</option>
+                        <option>BOQ &amp; Finance</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">+ Add Team Member</button>
+                </form>
+
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Member</th><th>Role</th><th>Department</th><th>Status</th></tr></thead>
+                    <tbody id="settings-team-table"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. Notifications -->
+            <section class="panel settings-panel" id="tab-notifications">
+              <div class="panel-header">
+                <h2 class="panel-title">Operational Alerts &amp; Notifications</h2>
+                <button type="button" id="send-test-notif-btn" class="btn btn-sm btn-outline">Send Test Notification</button>
+              </div>
+              <div class="panel-body">
+                <form id="settings-notif-form">
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>New Website Lead Capture</strong>
+                      <span>Alert CRM owners immediately when a visitor submits the Start a Project brief.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-alert-lead" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Pending Client Approval Reminders</strong>
+                      <span>Flag approvals open beyond your configured SLA window.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-alert-approval" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Low-Stock Yard Inventory Alerts</strong>
+                      <span>Notify Procurement when steel, cement, or glazing drops below reorder threshold.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-alert-stock" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <div class="setting-row">
+                    <div class="setting-row-info">
+                      <strong>Daily Site Safety &amp; Crew Digest</strong>
+                      <span>Send end-of-day site log summary across active construction sites.</span>
+                    </div>
+                    <label class="bf-switch"><input type="checkbox" id="set-alert-site" /><span class="bf-switch-slider"></span></label>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="margin-top:18px;">Save Alert Preferences</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- 6. Supabase & Data -->
+            <section class="panel settings-panel" id="tab-supabase">
+              <div class="panel-header">
+                <h2 class="panel-title">Supabase PostgreSQL &amp; RLS Connection</h2>
+                <button type="button" id="view-sql-schema-btn" class="btn btn-sm btn-outline">View Setup Guide</button>
+              </div>
+              <div class="panel-body">
+                <div id="sb-connection-status" style="padding:14px 16px;border-radius:10px;background:var(--light-bg);border:1px solid var(--border);margin-bottom:20px;"></div>
+                <form id="settings-sb-form">
+                  <div class="form-group">
+                    <label class="form-label" for="sb-url-input">Supabase Project URL *</label>
+                    <input type="url" id="sb-url-input" class="form-control" placeholder="https://your-project-ref.supabase.co" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="sb-key-input">Public Anon Key (Never use service_role here) *</label>
+                    <input type="text" id="sb-key-input" class="form-control" placeholder="eyJhbGciOi..." />
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary">Connect &amp; Apply Session Config</button>
+                    <button type="button" id="test-sb-btn" class="btn btn-outline">Test Connection</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

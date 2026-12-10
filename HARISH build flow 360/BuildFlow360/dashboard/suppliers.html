@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppliers — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Suppliers Directory</h1>
+            <p>Vetted vendors for stone, structural steel, architectural glazing &amp; millwork.</p>
+          </div>
+          <button type="button" id="add-supplier-btn" class="btn btn-sm btn-primary">+ Add Supplier</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Vendor</th><th>Category</th><th>Primary Contact</th><th>City</th><th>Rating</th></tr>
+              </thead>
+              <tbody id="suppliers-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/modules.js"></script>
+</body>
+</html>

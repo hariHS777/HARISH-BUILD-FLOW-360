@@ -1,0 +1,114 @@
+/* ==========================================================================
+   BUILDFLOW 360 — Client Portal Styles
+   ========================================================================== */
+
+.portal-hero-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.portal-hero-img {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 250px;
+}
+
+.portal-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.milestone-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--light-bg);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.milestone-check.done {
+  background: var(--success-bg);
+  color: #065F46;
+}
+
+.milestone-check.active {
+  background: var(--info-bg);
+  color: #1E40AF;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+.swatch-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.swatch-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.swatch-color {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.approval-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.message-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.msg-bubble {
+  max-width: 75%;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+.msg-bubble.team {
+  background: var(--light-bg);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+}
+
+.msg-bubble.client {
+  background: var(--electric-blue);
+  color: var(--white);
+  align-self: flex-end;
+}

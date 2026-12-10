@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — BuildFlow 360</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#hero" class="brand-logo"><img src="assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360<span class="brand-tag">Design. Build. Grow.</span></div></a>
+      <ul class="nav-links" id="public-nav-links">
+        <li class="nav-item"><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">Studio</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item"><a href="projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="journal.html" class="nav-link active">Journal</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="auth/login.html" class="btn btn-sm btn-outline-light">Sign In</a>
+        <a href="contact.html#start-project" class="btn btn-sm btn-primary">Start a Project &rarr;</a>
+        <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Editorial Journal</span>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem,4.5vw,3.8rem);margin-top:12px;">Perspectives on Architecture, Interiors &amp; ConTech.</h1>
+        <p class="hero-desc" style="margin-bottom:0;">Field notes, material research, and engineering methodologies from our design and delivery studios.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" data-fade-content data-effect="focus" data-duration="1.05" data-threshold="0.08">
+        <div class="filter-tabs" id="journal-tabs">
+          <button type="button" class="filter-tab active" data-cat="All">All Articles</button>
+          <button type="button" class="filter-tab" data-cat="Architecture">Architecture</button>
+          <button type="button" class="filter-tab" data-cat="Interior Design">Interior Design</button>
+          <button type="button" class="filter-tab" data-cat="Construction Tech">Construction Tech</button>
+        </div>
+        <div class="grid-3" id="journal-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 BuildFlow 360. Design. Build. Manage. Grow.</span>
+      <a href="contact.html" style="color:var(--gold);">Get in Touch &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fade-content.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('journal-grid');
+      const tabs = document.querySelectorAll('#journal-tabs .filter-tab');
+      let cat = 'All';
+
+      tabs.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          tabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          cat = btn.dataset.cat;
+          render();
+        })
+      );
+
+      function render() {
+        const posts = window.bfData.store.journalPosts.filter((p) => cat === 'All' || p.category === cat);
+        grid.innerHTML = posts
+          .map(
+            (p) => `
+          <article class="project-card">
+            <div class="project-thumb"><img src="${p.image}" alt="${window.bfUI.escapeHtml(p.title)}" /><span class="project-tag">${window.bfUI.escapeHtml(p.category)}</span></div>
+            <div class="project-body">
+              <p class="project-meta" style="margin-bottom:6px;">${p.date} &bull; ${p.readTime}</p>
+              <h3 class="project-title">${window.bfUI.escapeHtml(p.title)}</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);margin:10px 0 16px;">${window.bfUI.escapeHtml(p.excerpt)}</p>
+              <div class="project-footer">
+                <span>BuildFlow Editorial</span>
+                <button type="button" class="text-link read-article-btn" data-id="${p.id}">Read Article &rarr;</button>
+              </div>
+            </div>
+          </article>`
+          )
+          .join('');
+
+        grid.querySelectorAll('.read-article-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const post = window.bfData.store.journalPosts.find((item) => item.id === btn.dataset.id);
+            if (!post) return;
+            window.bfUI.openModal(post.title, `
+              <img src="${post.image}" alt="${window.bfUI.escapeHtml(post.title)}" style="width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:16px;" />
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">${post.category} &bull; ${post.date} &bull; ${post.readTime}</p>
+              <p style="font-size:0.95rem;line-height:1.7;color:var(--text-secondary);margin-bottom:12px;">${window.bfUI.escapeHtml(post.excerpt)}</p>
+              <p style="font-size:0.95rem;line-height:1.7;color:var(--text-secondary);">Inside BuildFlow 360, every architectural decision is linked directly to real-time BOQ costs, supplier lead times, and client approval workflows so vision and execution never drift apart.</p>
+            `);
+          });
+        });
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

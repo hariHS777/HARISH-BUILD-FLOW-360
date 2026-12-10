@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — BuildFlow 360</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#hero" class="brand-logo"><img src="assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360<span class="brand-tag">Design. Build. Grow.</span></div></a>
+      <ul class="nav-links" id="public-nav-links">
+        <li class="nav-item"><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">Studio</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link active">Services</a></li>
+        <li class="nav-item"><a href="projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="journal.html" class="nav-link">Journal</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="auth/login.html" class="btn btn-sm btn-outline-light">Sign In</a>
+        <a href="contact.html#start-project" class="btn btn-sm btn-primary">Start a Project &rarr;</a>
+        <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Integrated Disciplines</span>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem,4.5vw,3.8rem);margin-top:12px;">Architecture, Interiors &amp; Turnkey Execution.</h1>
+        <p class="hero-desc" style="margin-bottom:0;">Engage one studio for the entire lifecycle or deploy BuildFlow 360 to govern your existing project team.</p>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container about-grid">
+        <div class="about-media" data-fade-content data-effect="develop" data-duration="1.15"><img src="assets/images/project-corporate.jpg" alt="Architecture and BIM Engineering" /></div>
+        <div data-fade-content data-effect="focus" data-duration="1.05">
+          <span class="eyebrow">01 &bull; Architecture</span>
+          <h2 class="section-title">Architecture &amp; Master Planning</h2>
+          <p class="section-subtitle">From spatial zoning and daylight simulation to construction-ready BIM models and revision-controlled drawings.</p>
+          <ul style="margin:20px 0 28px 18px;color:var(--text-secondary);display:grid;gap:8px;">
+            <li>Architectural concept, schematic &amp; GFC drawing sets (R1&ndash;R5)</li>
+            <li>3D BIM clash detection across structural &amp; MEP services</li>
+            <li>Statutory &amp; green-building compliance documentation</li>
+          </ul>
+          <a href="dashboard/architecture.html" class="btn btn-primary">Open Architecture Studio &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interior-design" style="background:#FFFFFF;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container about-grid">
+        <div data-fade-content data-effect="focus" data-duration="1.05">
+          <span class="eyebrow">02 &bull; Interior Design</span>
+          <h2 class="section-title">Bespoke Interior Architecture</h2>
+          <p class="section-subtitle">Curated stone, fluted timber, brushed metals, and architectural lighting executed with shop-drawing accuracy.</p>
+          <ul style="margin:20px 0 28px 18px;color:var(--text-secondary);display:grid;gap:8px;">
+            <li>Digital material boards &amp; physical sample curation</li>
+            <li>Custom kitchen, wardrobe &amp; wall-paneling millwork details</li>
+            <li>Interactive client approval &amp; procurement tracking</li>
+          </ul>
+          <a href="dashboard/interior-design.html" class="btn btn-primary">Open Interior Studio &rarr;</a>
+        </div>
+        <div class="about-media" data-fade-content data-effect="develop" data-duration="1.15"><img src="assets/images/interior-living.jpg" alt="Interior Design Studio" /></div>
+      </div>
+    </section>
+
+    <section class="section" id="construction">
+      <div class="container about-grid">
+        <div class="about-media" data-fade-content data-effect="develop" data-duration="1.15"><img src="assets/images/hero-villa.jpg" alt="Turnkey Construction Management" /></div>
+        <div data-fade-content data-effect="focus" data-duration="1.05">
+          <span class="eyebrow">03 &bull; Construction &amp; Consultancy</span>
+          <h2 class="section-title" id="consultancy">Turnkey Construction &amp; Cost Control</h2>
+          <p class="section-subtitle">Full-stack site execution backed by live BOQ estimates, vetted supplier procurement, and weekly client milestones.</p>
+          <ul style="margin:20px 0 28px 18px;color:var(--text-secondary);display:grid;gap:8px;">
+            <li>Itemized BOQ estimation &amp; zero-surprise milestone billing</li>
+            <li>Daily site logs, safety checklists &amp; crew attendance</li>
+            <li>Real-time client portal access for approvals &amp; documents</li>
+          </ul>
+          <a href="contact.html#start-project" class="btn btn-primary">Request Proposal &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cost & Timeline Estimator -->
+    <section class="section section-deep">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;" data-fade-content data-effect="mist" data-duration="1.3" data-stagger="0.14">
+          <div>
+            <span class="eyebrow">Instant Feasibility</span>
+            <h2 class="section-title">Estimate build budget &amp; schedule.</h2>
+            <p class="section-subtitle">Adjust area and finish tier to preview an indicative turnkey estimate before submitting your project brief.</p>
+          </div>
+          <div class="form-card" style="color:var(--navy);">
+            <div class="form-group">
+              <label class="form-label" for="est-type">Project Discipline</label>
+              <select class="form-control" id="est-type">
+                <option value="4200">Luxury Villa (Architecture + Turnkey Build)</option>
+                <option value="5200">Commercial Corporate HQ</option>
+                <option value="2600">Bespoke Interior Design Turnkey</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="est-area">Built-up Area: <strong id="est-area-val">4,500 sq.ft</strong></label>
+              <input type="range" id="est-area" min="1200" max="20000" step="100" value="4500" style="width:100%;" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--light-bg);border-radius:12px;margin-top:8px;">
+              <div>
+                <span style="font-size:0.78rem;color:var(--text-muted);display:block;">Indicative Investment</span>
+                <strong id="est-total" style="font-size:1.45rem;color:var(--navy);">₹1.89 Cr</strong>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:0.78rem;color:var(--text-muted);display:block;">Est. Duration</span>
+                <strong id="est-months" style="font-size:1.15rem;color:var(--electric-blue);">14 Months</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 BuildFlow 360. Design. Build. Manage. Grow.</span>
+      <a href="contact.html#start-project" style="color:var(--gold);">Start a Project &rarr;</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fade-content.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    (function () {
+      const typeEl = document.getElementById('est-type');
+      const areaEl = document.getElementById('est-area');
+      const areaVal = document.getElementById('est-area-val');
+      const totalEl = document.getElementById('est-total');
+      const monthsEl = document.getElementById('est-months');
+      function calc() {
+        const rate = Number(typeEl.value);
+        const area = Number(areaEl.value);
+        areaVal.textContent = area.toLocaleString('en-IN') + ' sq.ft';
+        totalEl.textContent = window.bfUI.formatCurrency(rate * area);
+        monthsEl.textContent = Math.max(6, Math.round(area / 450 + 4)) + ' Months';
+      }
+      typeEl.addEventListener('change', calc);
+      areaEl.addEventListener('input', calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

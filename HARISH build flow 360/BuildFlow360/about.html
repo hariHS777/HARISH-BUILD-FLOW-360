@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Studio — BuildFlow 360</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#hero" class="brand-logo"><img src="assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360<span class="brand-tag">Design. Build. Grow.</span></div></a>
+      <ul class="nav-links" id="public-nav-links">
+        <li class="nav-item"><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link active">Studio</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item"><a href="projects.html" class="nav-link">Projects</a></li>
+        <li class="nav-item"><a href="journal.html" class="nav-link">Journal</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="auth/login.html" class="btn btn-sm btn-outline-light">Sign In</a>
+        <a href="contact.html#start-project" class="btn btn-sm btn-primary">Start a Project &rarr;</a>
+        <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">About BuildFlow 360</span>
+        <h1 class="hero-title" style="font-size:clamp(2.4rem,4.5vw,3.8rem);margin-top:12px;">Architects, engineers &amp; builders operating on one shared truth.</h1>
+        <p class="hero-desc" style="margin-bottom:0;">Founded to bridge timeless spatial craftsmanship with real-time construction software across residential villas, luxury interiors, and commercial towers.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <div class="about-media" data-fade-content data-effect="develop" data-duration="1.15">
+          <img src="assets/images/studio-architecture.jpg" alt="BuildFlow 360 studio workspace" />
+        </div>
+        <div data-fade-content data-effect="focus" data-duration="1.05">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2 class="section-title">Precision is the highest form of luxury.</h2>
+          <p class="section-subtitle">Every BuildFlow 360 commission pairs a dedicated Principal Architect, Interior Lead, and Site Operations Manager inside a single collaborative workspace shared transparently with the client.</p>
+          <div class="about-pillars">
+            <div class="pillar-card"><h4>128+</h4><p>Qualified architectural &amp; turnkey builds evaluated annually</p></div>
+            <div class="pillar-card"><h4>₹340 Cr+</h4><p>Active construction value managed with live BOQ tracking</p></div>
+            <div class="pillar-card"><h4>4 Studios</h4><p>Architecture, Interiors, Structural BIM &amp; Procurement</p></div>
+            <div class="pillar-card"><h4>100% RLS</h4><p>Role-isolated client portal backed by PostgreSQL security</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#FFFFFF;border-top:1px solid var(--border);">
+      <div class="container">
+        <span class="eyebrow">Leadership</span>
+        <h2 class="section-title" style="margin-bottom:36px;">Multidisciplinary studio directors.</h2>
+        <div class="grid-3" data-fade-content data-effect="mist" data-duration="1.3" data-stagger="0.12">
+          <div class="pillar-card">
+            <div class="avatar-circle avatar-gold" style="margin-bottom:14px;">AN</div>
+            <h4>Aarav Nair, COA</h4>
+            <p style="color:var(--electric-blue);font-weight:600;margin-bottom:8px;">Principal Architect &amp; Co-Founder</p>
+            <p>16 years leading tropical modernist residences and zero-energy corporate campuses across South Asia.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="avatar-circle" style="margin-bottom:14px;">MK</div>
+            <h4>Meera Kapoor, PMP</h4>
+            <p style="color:var(--electric-blue);font-weight:600;margin-bottom:8px;">Head of Construction &amp; Delivery</p>
+            <p>Directs site engineering, supplier SLAs, safety compliance, and schedule optimization across 47+ active sites.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="avatar-circle avatar-gold" style="margin-bottom:14px;">KV</div>
+            <h4>Kabir Verma</h4>
+            <p style="color:var(--electric-blue);font-weight:600;margin-bottom:8px;">Director of Interior Architecture</p>
+            <p>Curates bespoke stone, timber, and custom lighting environments with millimeter-accurate joinery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 BuildFlow 360. Design. Build. Manage. Grow.</span>
+      <div style="display:flex;gap:18px;">
+        <a href="dashboard/index.html">Business Dashboard</a>
+        <a href="portal/index.html">Client Portal</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fade-content.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>

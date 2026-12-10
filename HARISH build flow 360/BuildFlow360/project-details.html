@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details — BuildFlow 360</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#hero" class="brand-logo"><img src="assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360<span class="brand-tag">Design. Build. Grow.</span></div></a>
+      <ul class="nav-links" id="public-nav-links">
+        <li class="nav-item"><a href="index.html#hero" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">Studio</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item"><a href="projects.html" class="nav-link active">Projects</a></li>
+        <li class="nav-item"><a href="journal.html" class="nav-link">Journal</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="auth/login.html" class="btn btn-sm btn-outline-light">Sign In</a>
+        <a href="contact.html#start-project" class="btn btn-sm btn-primary">Start a Project &rarr;</a>
+        <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" id="project-hero-detail"></div>
+    </section>
+    <section class="section">
+      <div class="container" id="project-body-detail" data-fade-content data-effect="focus" data-duration="1.1"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 BuildFlow 360. Design. Build. Manage. Grow.</span>
+      <a href="projects.html" style="color:var(--gold);">&larr; Back to All Projects</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fade-content.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    (async function () {
+      const id = new URLSearchParams(window.location.search).get('id') || 'p1';
+      const projects = await window.bfData.list('projects');
+      const p = projects.find((item) => item.id === id) || projects[0];
+      const drawings = (await window.bfData.list('drawings')).filter((d) => d.project_id === p.id);
+
+      document.getElementById('project-hero-detail').innerHTML = `
+        <a href="projects.html" style="color:var(--gold);font-size:0.86rem;font-weight:600;">&larr; All Projects</a>
+        <h1 class="hero-title" style="font-size:clamp(2.2rem,4vw,3.5rem);margin-top:12px;">${window.bfUI.escapeHtml(p.name)}</h1>
+        <p class="hero-desc" style="margin-bottom:0;">${window.bfUI.escapeHtml(p.category)} &bull; ${window.bfUI.escapeHtml(p.location)} &bull; ${Number(p.area_sqft).toLocaleString()} sq.ft &bull; Code ${window.bfUI.escapeHtml(p.code)}</p>
+      `;
+
+      document.getElementById('project-body-detail').innerHTML = `
+        <div class="about-grid">
+          <div class="about-media"><img src="${p.cover_image}" alt="${window.bfUI.escapeHtml(p.name)}" /></div>
+          <div>
+            <span class="eyebrow">Live Execution Snapshot</span>
+            <h2 class="section-title" style="font-size:2.1rem;">${window.bfUI.escapeHtml(p.phase)}</h2>
+            <p class="section-subtitle">Status: <strong>${window.bfUI.escapeHtml(p.status)}</strong> &bull; Target Handover: <strong>${window.bfUI.escapeHtml(p.target_end_date)}</strong></p>
+            <div style="margin:24px 0;">
+              <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:700;margin-bottom:6px;">
+                <span>Completion Progress</span><span>${p.progress_pct}%</span>
+              </div>
+              <div class="progress-track" style="height:10px;"><div class="progress-fill" style="width:${p.progress_pct}%"></div></div>
+            </div>
+            <div class="about-pillars">
+              <div class="pillar-card"><h4>Project Budget</h4><p>${window.bfUI.formatCurrency(p.budget)}</p></div>
+              <div class="pillar-card"><h4>Drawings Issued</h4><p>${drawings.length || 4} Revision Sets</p></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+              <a href="contact.html#start-project" class="btn btn-primary">Commission Similar Project &rarr;</a>
+              <a href="portal/index.html" class="btn btn-outline">Preview in Client Portal</a>
+            </div>
+          </div>
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>

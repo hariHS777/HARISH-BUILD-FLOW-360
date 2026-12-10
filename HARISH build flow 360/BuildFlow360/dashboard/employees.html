@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employees &amp; Responsibility Management — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Employee &amp; Project Responsibility Management</h1>
+            <p>Directory, Project Manager assignments, workload tracking, client query desk &amp; access governance.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" id="btn-assign-resp" class="btn btn-sm btn-outline">+ Assign Responsibility</button>
+            <button type="button" id="btn-provision-employee" class="btn btn-sm btn-primary">+ Provision Business OS User</button>
+          </div>
+        </div>
+
+        <!-- F. Manager Overview KPIs -->
+        <div class="fin-kpi-grid" id="emp-manager-kpis"></div>
+
+        <!-- Sub-navigation Tabs -->
+        <nav class="fin-subnav" aria-label="Employee responsibility tabs">
+          <button type="button" class="fin-tab-btn active" data-tab="emp-tab-directory">Employee Directory</button>
+          <button type="button" class="fin-tab-btn" data-tab="emp-tab-pm">PM &amp; Project Teams</button>
+          <button type="button" class="fin-tab-btn" data-tab="emp-tab-matrix">Responsibility Matrix</button>
+          <button type="button" class="fin-tab-btn" data-tab="emp-tab-workload">Workload Tracker</button>
+          <button type="button" class="fin-tab-btn" data-tab="emp-tab-history">Assignment History</button>
+          <button type="button" class="fin-tab-btn" data-tab="emp-tab-queries">Client Support Queries</button>
+        </nav>
+
+        <!-- A. Employee Directory -->
+        <section class="fin-panel active" id="emp-tab-directory">
+          <div class="panel" style="margin-bottom:20px;">
+            <div class="panel-header"><h2 class="panel-title">Authorized Company Personnel</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Team Member &amp; ID</th><th>Role &amp; Designation</th><th>Department</th><th>Official Contact</th><th>MFA</th><th>Status</th></tr>
+                </thead>
+                <tbody id="employees-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel" id="security-audit-panel" style="display:none;">
+            <div class="panel-header"><h2 class="panel-title">Enterprise Security Audit Log</h2><span class="badge badge-info">Admin / Founder Only</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Severity</th><th>Details</th></tr></thead>
+                <tbody id="sec-audit-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- B & E. Project Manager Assignment & Team Details -->
+        <section class="fin-panel" id="emp-tab-pm">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Project Manager Assignments &amp; Client Ownership</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Project &amp; ID</th><th>Client &amp; Restricted Contact</th><th>Assigned Project Manager</th><th>Timeline &amp; Status</th><th>Action</th></tr></thead>
+                <tbody id="emp-pm-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Employee Project Responsibility Table -->
+        <section class="fin-panel" id="emp-tab-matrix">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Employee &ndash; Project &ndash; Client Responsibility Matrix</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Employee</th><th>Designation &amp; Dept</th><th>Assigned Project</th><th>Client</th><th>Responsibility</th><th>Task Status</th></tr></thead>
+                <tbody id="emp-matrix-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- D. Employee Workload Tracker -->
+        <section class="fin-panel" id="emp-tab-workload">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Employee Workload &amp; Task Tracker</h2>
+              <div class="fin-filter-bar" style="margin-bottom:0;">
+                <select id="wl-dept-filter" class="form-control" style="width:auto;">
+                  <option value="ALL">All Departments</option>
+                  <option>Architecture</option>
+                  <option>Interior Design</option>
+                  <option>Construction</option>
+                  <option>Site Engineering</option>
+                  <option>Project Management</option>
+                  <option>Procurement</option>
+                  <option>Finance</option>
+                  <option>Administration</option>
+                  <option>Customer Support</option>
+                </select>
+                <select id="wl-status-filter" class="form-control" style="width:auto;">
+                  <option value="ALL">All Task Statuses</option>
+                  <option>In Progress</option>
+                  <option>Pending</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Employee</th><th>Project</th><th>Active</th><th>Completed</th><th>Pending</th><th>Overdue</th><th>Workload Status</th></tr></thead>
+                <tbody id="emp-workload-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- G. Responsibility History -->
+        <section class="fin-panel" id="emp-tab-history">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Responsibility &amp; Assignment Audit History</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Project</th><th>Employee</th><th>Previous</th><th>New Responsibility</th><th>Assigned By &amp; Reason</th></tr></thead>
+                <tbody id="emp-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Client Support Queries Desk -->
+        <section class="fin-panel" id="emp-tab-queries">
+          <div class="panel">
+            <div class="panel-header"><h2 class="panel-title">Customer Support Queries Desk</h2></div>
+            <div class="panel-body" id="emp-queries-desk"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/modules.js"></script>
+  <script src="../js/employees-responsibility.js"></script>
+</body>
+</html>

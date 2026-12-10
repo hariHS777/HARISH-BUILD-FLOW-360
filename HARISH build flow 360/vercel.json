@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "BuildFlow360/server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "BuildFlow360/*.html",
+          "BuildFlow360/assets/**",
+          "BuildFlow360/auth/**",
+          "BuildFlow360/css/**",
+          "BuildFlow360/dashboard/**",
+          "BuildFlow360/js/**",
+          "BuildFlow360/portal/**",
+          "BuildFlow360/server/**"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/BuildFlow360/server.js"
+    }
+  ]
+}

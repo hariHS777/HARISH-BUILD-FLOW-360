@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Profile — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Client Profile &amp; Security</h1>
+            <p>Authorized client identity and project permissions.</p>
+          </div>
+        </div>
+        <div class="form-card" style="max-width:620px;">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;">
+            <div class="avatar-circle avatar-gold" style="width:56px;height:56px;font-size:1.1rem;">VR</div>
+            <div>
+              <h3 style="font-size:1.2rem;">Vikram Rao</h3>
+              <p style="font-size:0.86rem;color:var(--text-muted);">Rao Family Trust &bull; Whitefield, Bengaluru</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="vikram.rao@studio.in" readonly /></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-control" value="+91 97411 66520" readonly /></div>
+            <div class="form-group full"><label class="form-label">Authorized Project Scope (RLS)</label><input class="form-control" value="BF-2026-01 — The Skyline Residence" readonly /></div>
+          </div>
+          <a href="../auth/login.html" class="btn btn-outline">Manage Supabase Session &rarr;</a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Reports — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Analytics &amp; Reports</h1>
+            <p>Quarterly billing, cost variance &amp; exportable portfolio reports.</p>
+          </div>
+          <button type="button" id="export-csv-btn" class="btn btn-sm btn-primary">Export Projects CSV</button>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2 class="panel-title">Quarterly Revenue vs Project Costs (₹ Lakhs)</h2></div>
+          <div class="panel-body">
+            <div class="chart-canvas-wrap"><canvas id="reports-chart-canvas"></canvas></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/modules.js"></script>
+</body>
+</html>

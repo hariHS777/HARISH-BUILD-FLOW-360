@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Dashboard — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="dash-overview-root">
+        <div class="page-head">
+          <div>
+            <h1>Business Dashboard</h1>
+            <p>Overview of your studio, site operations, pipeline &amp; financial health.</p>
+          </div>
+          <div class="page-head-actions">
+            <a href="crm.html" class="btn btn-sm btn-outline">Manage Leads</a>
+            <a href="projects.html" class="btn btn-sm btn-primary">+ New Project</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-6">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Leads</span><span class="kpi-icon">&#9734;</span></div>
+            <div class="kpi-value" id="kpi-leads">0</div>
+            <span class="kpi-trend trend-up">&uarr; 12% this month</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Active Projects</span><span class="kpi-icon">&#9635;</span></div>
+            <div class="kpi-value" id="kpi-active-projects">0</div>
+            <span class="kpi-trend trend-up">&uarr; 8% velocity</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Completed Projects</span><span class="kpi-icon">&#10003;</span></div>
+            <div class="kpi-value" id="kpi-completed-projects">0</div>
+            <span class="kpi-trend trend-up">96% Client Satisfaction</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Pending Approvals</span><span class="kpi-icon">&#9888;</span></div>
+            <div class="kpi-value" id="kpi-pending-approvals">0</div>
+            <span class="kpi-trend" style="color:var(--warning);">Awaiting client sign-off</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Revenue (Collected)</span><span class="kpi-icon">&#8377;</span></div>
+            <div class="kpi-value" id="kpi-revenue">₹0</div>
+            <span class="kpi-trend trend-up">&uarr; 18.4% QoQ</span>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Expenses</span><span class="kpi-icon">&#8600;</span></div>
+            <div class="kpi-value" id="kpi-expenses">₹0</div>
+            <span class="kpi-trend" style="color:var(--text-muted);">Within 4.2% BOQ variance</span>
+          </div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Revenue vs Expenses (₹ Lakhs)</h2>
+              <span class="badge badge-info">H2 2026</span>
+            </div>
+            <div class="panel-body">
+              <div class="chart-canvas-wrap"><canvas id="revenue-expense-chart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Projects by Phase</h2>
+              <a href="projects.html" class="text-link">All Projects &rarr;</a>
+            </div>
+            <div class="panel-body" id="project-phase-donut"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-equal">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Project Progress</h2>
+              <a href="projects.html" class="text-link">View All &rarr;</a>
+            </div>
+            <div class="panel-body" id="overview-project-progress"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Recent Leads</h2>
+              <a href="crm.html" class="text-link">CRM Pipeline &rarr;</a>
+            </div>
+            <div class="panel-body" id="overview-recent-leads"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-equal">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Upcoming Tasks</h2>
+              <a href="tasks.html" class="text-link">Task Board &rarr;</a>
+            </div>
+            <div class="panel-body"><div class="timeline-list" id="overview-upcoming-tasks"></div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Recent Activities</h2>
+              <span class="badge badge-neutral">Live Feed</span>
+            </div>
+            <div class="panel-body"><div class="timeline-list" id="overview-activities"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOQ &amp; Estimates — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>BOQ &amp; Estimation</h1>
+            <p>Itemized Bill of Quantities with live cost rollup for The Skyline Residence.</p>
+          </div>
+          <div class="page-head-actions">
+            <span class="badge badge-gold" style="font-size:0.9rem;padding:8px 14px;">Total BOQ: <strong id="boq-grand-total" style="margin-left:6px;">₹0</strong></span>
+            <button type="button" id="add-boq-btn" class="btn btn-sm btn-primary">+ Add BOQ Item</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Section</th><th>Description</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr>
+              </thead>
+              <tbody id="boq-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/modules.js"></script>
+</body>
+</html>

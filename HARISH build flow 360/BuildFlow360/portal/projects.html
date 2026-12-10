@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects &amp; Timeline — Client Portal</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>My Projects &amp; Timeline</h1>
+            <p>Authorized project schedule, budget utilization &amp; milestone log.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:24px;margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:18px;">
+            <div>
+              <span class="badge badge-info">BF-2026-01 &bull; Residential</span>
+              <h2 style="font-size:1.35rem;margin-top:6px;">The Skyline Residence</h2>
+              <p style="font-size:0.86rem;color:var(--text-muted);">Whitefield, Bengaluru &bull; 4,500 sq.ft &bull; Target Handover: Feb 18, 2027</p>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:0.8rem;color:var(--text-muted);display:block;">Approved Budget</span>
+              <strong style="font-size:1.3rem;">₹5.40 Cr</strong>
+            </div>
+          </div>
+          <div class="progress-track" style="height:10px;margin-bottom:10px;"><div class="progress-fill" style="width:78%;"></div></div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Current Phase: <strong>MEP &amp; Facade Glazing (78% Complete)</strong></p>
+        </div>
+
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header"><h3 class="panel-title">Project Milestone Timeline</h3></div>
+          <div class="panel-body">
+            <div class="timeline-list">
+              <div class="timeline-item"><span class="timeline-dot green"></span><div><strong>Phase 1: Concept Architecture &amp; BIM Sign-off</strong><div style="font-size:0.8rem;color:var(--text-muted);">Completed Apr 15, 2026</div></div></div>
+              <div class="timeline-item"><span class="timeline-dot green"></span><div><strong>Phase 2: Structural Engineering &amp; Municipal Permits</strong><div style="font-size:0.8rem;color:var(--text-muted);">Completed Jun 10, 2026</div></div></div>
+              <div class="timeline-item"><span class="timeline-dot"></span><div><strong>Phase 3: Cantilevered RCC Frame, Glazing &amp; MEP</strong><div style="font-size:0.8rem;color:var(--electric-blue);">In Progress &bull; Target Dec 20, 2026</div></div></div>
+              <div class="timeline-item"><span class="timeline-dot gold"></span><div><strong>Phase 4: Interior Stone, Millwork &amp; Final Handover</strong><div style="font-size:0.8rem;color:var(--text-muted);">Scheduled Feb 18, 2027</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Authorized Payment Schedule &amp; Confirmed Receipts</h3>
+            <span class="badge badge-success" id="portal-paid-summary">Confirmed: ₹0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Stage &amp; Milestone</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+              <tbody id="portal-client-payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

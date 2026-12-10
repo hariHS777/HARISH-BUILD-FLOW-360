@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content" id="portal-overview-root">
+        <div class="page-head">
+          <div>
+            <h1>Project Progress</h1>
+            <p id="portal-proj-name">The Skyline Residence</p>
+          </div>
+          <div style="min-width:220px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:6px;">
+              <span>Overall Progress</span>
+              <span id="portal-proj-pct" style="color:var(--electric-blue);">78% Complete</span>
+            </div>
+            <div class="progress-track" style="height:10px;"><div class="progress-fill" id="portal-proj-bar" style="width:78%;"></div></div>
+          </div>
+        </div>
+
+        <div class="portal-hero-card">
+          <div class="portal-hero-img">
+            <img src="../assets/images/hero-villa.jpg" alt="The Skyline Residence render" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;" id="portal-milestones-list"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="panel" style="padding:22px;">
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Shared Drawings</span>
+            <h3 style="font-size:1.35rem;margin:6px 0;">28 Files</h3>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">Architectural, structural &amp; MEP revision sets.</p>
+            <a href="documents.html" class="text-link">View Drawings &rarr;</a>
+          </div>
+
+          <div class="panel" style="padding:22px;">
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Material Selections</span>
+            <h3 style="font-size:1.35rem;margin:6px 0;">4 Curated Finishes</h3>
+            <div class="swatch-grid" id="portal-swatch-preview"></div>
+            <a href="approvals.html" class="text-link" style="margin-top:14px;">Review Selections &rarr;</a>
+          </div>
+
+          <div class="panel" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#07182F,#102A50);color:#FFFFFF;">
+            <div>
+              <span style="font-size:0.75rem;color:var(--gold);font-weight:700;text-transform:uppercase;">Action Needed</span>
+              <h3 style="font-size:1.25rem;margin:8px 0;">2 Pending Approvals</h3>
+              <p style="font-size:0.85rem;color:rgba(255,255,255,0.78);">Review facade glazing &amp; walnut joinery specs to keep site execution on schedule.</p>
+            </div>
+            <a href="approvals.html" class="btn btn-primary" style="margin-top:16px;">Approve Updates &rarr;</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

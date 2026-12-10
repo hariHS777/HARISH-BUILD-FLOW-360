@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Approvals &amp; Selections — Client Portal</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/portal.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <div class="app-main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="app-content">
+        <div class="page-head">
+          <div>
+            <h1>Design Approvals &amp; Material Selections</h1>
+            <p>Review architectural specifications and approve curated finishes for your project.</p>
+          </div>
+        </div>
+
+        <h2 style="font-size:1.1rem;margin-bottom:14px;">Design Approvals</h2>
+        <div style="display:grid;gap:16px;margin-bottom:32px;" id="portal-approvals-list"></div>
+
+        <h2 style="font-size:1.1rem;margin-bottom:14px;">Material Selections</h2>
+        <div class="grid-2" id="portal-materials-list"></div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/data-service.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/portal.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

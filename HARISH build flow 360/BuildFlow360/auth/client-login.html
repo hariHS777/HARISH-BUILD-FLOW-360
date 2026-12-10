@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal Login &amp; Verification — BuildFlow 360</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-showcase">
+      <img class="auth-showcase-bg" src="../assets/images/hero-villa.jpg" alt="BuildFlow 360 Client Portal" />
+      <div class="auth-showcase-inner">
+        <a href="../index.html#hero" class="brand-logo"><img src="../assets/logo/buildflow-logo.svg" alt="BuildFlow 360" /><div>BuildFlow 360</div></a>
+      </div>
+      <div class="auth-showcase-inner">
+        <span class="eyebrow">Restricted Client Access</span>
+        <h1 class="hero-title" style="font-size:2.6rem;margin-top:12px;">Client Portal &ndash; Verified Registered Clients Only.</h1>
+        <p style="color:rgba(255,255,255,0.82);max-width:460px;">
+          Access is strictly limited to verified clients assigned to an authorized ongoing project. Project IDs alone never grant access.
+        </p>
+      </div>
+      <div class="auth-showcase-inner" style="font-size:0.84rem;color:rgba(255,255,255,0.68);">
+        &copy; 2026 BuildFlow 360 &bull; Project-Isolated Client Portal
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-box" style="max-width:500px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <a href="../index.html#hero" class="btn btn-sm btn-outline">&larr; Back to Website</a>
+          <span class="badge badge-info">Verified Clients Only</span>
+        </div>
+
+        <div class="filter-tabs" style="margin-bottom:18px;">
+          <button type="button" class="filter-tab active" id="tab-client-signin">Client Sign In</button>
+          <button type="button" class="filter-tab" id="tab-client-register">Verify &amp; Register</button>
+        </div>
+
+        <!-- Client Sign In -->
+        <form id="client-login-form" novalidate>
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:6px;">Client Portal Sign In</h2>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:18px;">Sign in to view your authorized ongoing project.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="cli-identifier">Registered Email *</label>
+            <input type="email" id="cli-identifier" class="form-control" placeholder="client@domain.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cli-id-opt">Client ID (Optional)</label>
+            <input type="text" id="cli-id-opt" class="form-control" placeholder="CLI-101" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cli-password">Password *</label>
+            <input type="password" id="cli-password" class="form-control" placeholder="Enter your password" required />
+          </div>
+          <div id="cli-login-error" style="display:none;padding:10px 12px;border-radius:8px;background:var(--danger-bg);color:#B91C1C;font-size:0.83rem;margin-bottom:14px;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Open Authorized Project &rarr;</button>
+        </form>
+
+        <!-- Verified Client Registration -->
+        <form id="client-register-form" style="display:none;" novalidate>
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:6px;">Client Invitation Verification</h2>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;">Your details are verified against an authorized company project invitation.</p>
+
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="cr-name">Client Full Name *</label><input id="cr-name" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label" for="cr-email">Registered Email *</label><input type="email" id="cr-email" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label" for="cr-mobile">Mobile Number *</label><input id="cr-mobile" class="form-control" placeholder="+91 97411 66520" required /></div>
+            <div class="form-group"><label class="form-label" for="cr-client-id">Client ID *</label><input id="cr-client-id" class="form-control" placeholder="CLI-101" required /></div>
+            <div class="form-group"><label class="form-label" for="cr-proj-id">Project Registration ID *</label><input id="cr-proj-id" class="form-control" placeholder="PRJ-SKY-2026" required /></div>
+            <div class="form-group"><label class="form-label" for="cr-code">Verification Code *</label><input id="cr-code" class="form-control" placeholder="SKY-8841" required /></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="cr-password">Create Password (min 8 chars) *</label><input type="password" id="cr-password" class="form-control" required /></div>
+          <div id="cli-reg-error" style="display:none;padding:10px 12px;border-radius:8px;background:var(--danger-bg);color:#B91C1C;font-size:0.83rem;margin-bottom:14px;"></div>
+          <div id="cli-reg-success" style="display:none;padding:10px 12px;border-radius:8px;background:var(--success-bg);color:#065F46;font-size:0.83rem;margin-bottom:14px;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Verify &amp; Register Client Account &rarr;</button>
+        </form>
+
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;">
+          <button type="button" id="forgot-pw-btn" style="color:var(--electric-blue);font-weight:600;">Reset Password</button>
+          <a href="business-login.html" style="color:var(--text-secondary);font-weight:600;">Business OS Login &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
